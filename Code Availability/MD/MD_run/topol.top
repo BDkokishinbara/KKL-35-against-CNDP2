@@ -1,0 +1,76 @@
+;
+;	File 'topol.top' was generated
+;	By user: unknown (1000)
+;	On host: DESKTOP-5I5GHRA
+;	At date: Thu Jun 26 07:32:16 2025
+;
+;	This is a standalone topology file
+;
+;	Created by:
+;	                     :-) GROMACS - gmx pdb2gmx, 2024 (-:
+;	
+;	Executable:   /usr/local/gromacs/bin/gmx
+;	Data prefix:  /usr/local/gromacs
+;	Working dir:  /home/shizuku/Honnma_san/Protein_Ligand/Protein_known_lig_amber99ildn
+;	Command line:
+;	  gmx pdb2gmx -f protein.pdb -o processed.gro -ignh -ff amber99sb-ildn_Mn
+;	Force field was read from current directory or a relative path - path added.
+;
+
+; Include forcefield parameters
+#include "./amber99sb-ildn_Mn.ff/forcefield.itp"
+
+[ atomtypes ] ;from ligand _fix_GMX.itp
+;name   bond_type     mass     charge   ptype   sigma         epsilon       Amb
+ ha       ha          0.00000  0.00000   A     2.62548e-01   6.73624e-02 ; 1.47  0.0161
+ hc       hc          0.00000  0.00000   A     2.60018e-01   8.70272e-02 ; 1.46  0.0208
+ h1       h1          0.00000  0.00000   A     2.42200e-01   8.70272e-02 ; 1.36  0.0208
+ c3       c3          0.00000  0.00000   A     3.39771e-01   4.51035e-01 ; 1.91  0.1078
+ oh       oh          0.00000  0.00000   A     3.24287e-01   3.89112e-01 ; 1.82  0.0930
+ ho       ho          0.00000  0.00000   A     5.37925e-02   1.96648e-02 ; 0.30  0.0047
+ c        c           0.00000  0.00000   A     3.31521e-01   4.13379e-01 ; 1.86  0.0988
+ o        o           0.00000  0.00000   A     3.04812e-01   6.12119e-01 ; 1.71  0.1463
+ ns       ns          0.00000  0.00000   A     3.26995e-01   4.91202e-01 ; 1.84  0.1174
+ hn       hn          0.00000  0.00000   A     1.10650e-01   4.18400e-02 ; 0.62  0.0100
+ n8       n8          0.00000  0.00000   A     3.65019e-01   1.35143e-01 ; 2.05  0.0323
+ ca       ca          0.00000  0.00000   A     3.31521e-01   4.13379e-01 ; 1.86  0.0988
+
+; Include chain topologies
+#include "topol_Protein_chain_A.itp"
+#include "topol_Protein_chain_B.itp"
+#include "topol_Other.itp"
+
+; Include ligand topology
+#include "ligand_fix_GMX.itp"
+
+; Ligand position restraints
+#ifdef POSRES
+#include "posre_ligand_fix_GMX.itp"
+#endif
+
+
+; Include water topology
+#include "./amber99sb-ildn_Mn.ff/tip3p.itp"
+
+#ifdef POSRES_WATER
+; Position restraint for each water oxygen
+[ position_restraints ]
+;  i funct       fcx        fcy        fcz
+   1    1       1000       1000       1000
+#endif
+
+; Include topology for ions
+#include "./amber99sb-ildn_Mn.ff/ions.itp"
+
+[ system ]
+; Name
+CYTOSOLIC NON-SPECIFIC DIPEPTIDASE; 6 1, PEPTIDASE A in water
+
+[ molecules ]
+; Compound        #mols
+Protein_chain_A     1
+Protein_chain_B     1
+Other               1
+UNK                 1
+SOL         86681
+NA               6
